@@ -78,7 +78,7 @@ If the matching binary is missing, the wrapper exits with an error and tells you
 go run . --version
 ```
 
-Current version in this repo: `0.1.0`
+Current version in this repo: `0.1.1`
 
 ## Usage
 
