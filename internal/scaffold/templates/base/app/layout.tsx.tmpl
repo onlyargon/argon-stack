@@ -1,0 +1,57 @@
+import type { Metadata } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
+import "./globals.css"
+{{- if .UseClerk}}
+import { ClerkProvider } from "@clerk/nextjs"
+{{- end}}
+{{- if .UseConvex}}
+import { ConvexClientProvider } from "@/components/convex-client-provider"
+{{- end}}
+{{- if .UseShadcn}}
+import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "sonner"
+{{- end}}
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
+
+export const metadata: Metadata = {
+  title: "{{.ProjectName}}",
+  description: "Built with argon-stack",
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    {{- if .UseClerk}}
+    <ClerkProvider>
+    {{- end}}
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        {{- if and .UseConvex .UseShadcn}}
+        <ConvexClientProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+            {children}
+            <Toaster richColors />
+          </ThemeProvider>
+        </ConvexClientProvider>
+        {{- else if .UseConvex}}
+        <ConvexClientProvider>
+          {children}
+        </ConvexClientProvider>
+        {{- else if .UseShadcn}}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+          <Toaster richColors />
+        </ThemeProvider>
+        {{- else}}
+        {children}
+        {{- end}}
+      </body>
+    </html>
+    {{- if .UseClerk}}
+    </ClerkProvider>
+    {{- end}}
+  )
+}

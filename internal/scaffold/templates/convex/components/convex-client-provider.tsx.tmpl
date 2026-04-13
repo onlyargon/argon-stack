@@ -1,0 +1,24 @@
+"use client"
+
+import { ReactNode } from "react"
+import { ConvexProvider{{if .UseClerk}}WithClerk{{else}}Client{{end}} } from "{{if .UseClerk}}convex/react-clerk{{else}}convex/react{{end}}"
+import { ConvexReactClient } from "convex/react"
+{{- if .UseClerk}}
+import { useAuth } from "@clerk/nextjs"
+{{- end}}
+
+const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
+
+export function ConvexClientProvider({ children }: { children: ReactNode }) {
+  return (
+    {{- if .UseClerk}}
+    <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
+      {children}
+    </ConvexProviderWithClerk>
+    {{- else}}
+    <ConvexProvider client={convex}>
+      {children}
+    </ConvexProvider>
+    {{- end}}
+  )
+}

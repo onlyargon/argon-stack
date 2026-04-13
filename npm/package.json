@@ -1,0 +1,26 @@
+{
+  "name": "argon-stack",
+  "version": "0.1.0",
+  "description": "Scaffold a Next.js + Convex + Clerk + shadcn/ui project",
+  "bin": {
+    "argon-stack": "./bin/argon-stack"
+  },
+  "keywords": [
+    "cli",
+    "scaffold",
+    "nextjs",
+    "convex",
+    "clerk",
+    "shadcn",
+    "boilerplate"
+  ],
+  "author": "argon",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onlyargon/argon-stack"
+  },
+  "files": [
+    "bin/"
+  ]
+}
