@@ -147,15 +147,45 @@ func printNextSteps(cfg *cli.Config) {
 	fmt.Println()
 	fmt.Println("  ✅ Done! Next steps:")
 	fmt.Println()
-	fmt.Printf("    cd %s\n", cfg.ProjectName)
+	fmt.Printf("    1. cd %s\n", cfg.ProjectName)
+
+	step := 2
 
 	if cfg.UseClerk || cfg.UseConvex {
-		fmt.Println("    cp .env.example .env.local    # fill in your keys")
-	}
-	if cfg.UseConvex {
-		fmt.Println("    pnpx convex dev               # start convex")
+		fmt.Printf("    %d. Copy your env file:\n", step)
+		fmt.Println("       cp .env.example .env.local")
+		step++
 	}
 
-	fmt.Println("    pnpm dev                      # start next.js")
+	if cfg.UseClerk {
+		fmt.Printf("    %d. Add your Clerk keys to .env.local:\n", step)
+		fmt.Println("       - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY")
+		fmt.Println("       - CLERK_SECRET_KEY")
+		if cfg.UseConvex {
+			fmt.Println("       - CLERK_JWT_ISSUER_DOMAIN")
+		}
+		step++
+	}
+
+	if cfg.UseConvex {
+		fmt.Printf("    %d. Add your Convex values to .env.local:\n", step)
+		fmt.Println("       - NEXT_PUBLIC_CONVEX_URL")
+		fmt.Println("       - CONVEX_DEPLOYMENT")
+		step++
+
+		fmt.Printf("    %d. Start Convex in one terminal:\n", step)
+		fmt.Println("       pnpx convex dev")
+		step++
+	}
+
+	fmt.Printf("    %d. Start the app:\n", step)
+	fmt.Println("       pnpm dev")
+	step++
+
+	if cfg.UseClerk {
+		fmt.Printf("    %d. Open http://localhost:3000/sign-up to create your first user.\n", step)
+	} else {
+		fmt.Printf("    %d. Open http://localhost:3000.\n", step)
+	}
 	fmt.Println()
 }
